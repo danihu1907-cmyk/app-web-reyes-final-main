@@ -1,0 +1,72 @@
+<nav class="barra-lateral">
+  <header>
+    <div class="logo">
+      <img id="imagen" src="../../../../assets/images/logo.jpg" />
+    </div>
+  </header>
+
+  <div class="menu-barra">
+    <ul class="enlaces-menu">
+      <!-- Items normales antes de Pedidos -->
+      <li class="enlace-nav" *ngFor="let item of menuItems.slice(0, 3)">
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="active-link"
+          [routerLinkActiveOptions]="{ exact: false }"
+        >
+          <i [class]="item.icon + ' icon'"></i>
+          <span class="texto nav-text">{{ item.label }}</span>
+        </a>
+      </li>
+
+      <!-- Grupo Pedidos con subitems -->
+      <li class="enlace-nav grupo-pedidos">
+        <!-- 
+          FIX 1: Se agrega [routerLink]="'/pedidos'" para que navegue a la ruta de pedidos.
+          FIX 2: Se cambia [class.active-link]="pedidosAbierto" por routerLinkActive="active-link"
+                 para que el resaltado dependa de la ruta activa, no del estado abierto/cerrado.
+        -->
+        <a
+          [routerLink]="'/pedidos'"
+          routerLinkActive="active-link"
+          [routerLinkActiveOptions]="{ exact: false }"
+          (click)="togglePedidos()"
+          class="grupo-header"
+        >
+          <i class="bx bx-cart icon"></i>
+          <span class="texto nav-text">Pedidos</span>
+          <i
+            class="bx chevron-pedidos"
+            [ngClass]="pedidosAbierto ? 'bx-chevron-up' : 'bx-chevron-down'"
+          ></i>
+        </a>
+      </li>
+
+      <!-- Subitems de Pedidos -->
+      <ul class="subitems-pedidos" *ngIf="pedidosAbierto">
+        <li *ngFor="let sub of pedidosSubItems">
+          <a
+            [routerLink]="sub.path"
+            routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{ exact: false }"
+          >
+            <i [class]="sub.icon + ' icon'"></i>
+            <span class="texto nav-text">{{ sub.label }}</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Items normales después de Pedidos -->
+      <li class="enlace-nav" *ngFor="let item of menuItems.slice(3)">
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="active-link"
+          [routerLinkActiveOptions]="{ exact: false }"
+        >
+          <i [class]="item.icon + ' icon'"></i>
+          <span class="texto nav-text">{{ item.label }}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>

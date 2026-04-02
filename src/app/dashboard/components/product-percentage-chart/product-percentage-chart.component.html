@@ -1,0 +1,62 @@
+<div class="col-md-11">
+  <div class="card" style="height: 30vh">
+    <!-- 👈 antes era 50vh -->
+    <div class="card-header">
+      <h5 class="card-title mb-0">Porcentaje de Ventas por Producto</h5>
+    </div>
+    <div
+      class="card-body d-flex"
+      style="
+        height: calc(100% - 56px);
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+      "
+    >
+      <!-- Gráfica -->
+      <div class="chart-container" style="flex: 1; position: relative; height: 100%">
+        <!-- 👇 position relative + height 100% en el wrapper es lo que Chart.js necesita para calcular el tamaño -->
+        <canvas #chartCanvas></canvas>
+      </div>
+
+      <!-- 👇 Leyenda custom con cuadritos de color de la paleta azul -->
+      <div
+        class="list-container"
+        style="
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          padding: 10px;
+        "
+      >
+        <ul class="list-unstyled" style="margin-bottom: 0; padding: 0; text-align: center">
+          <li
+            *ngFor="let item of data; let i = index"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              margin-bottom: 8px;
+              font-size: 13px;
+            "
+          >
+            <span
+              [style.background]="blueRamp[i % blueRamp.length]"
+              style="
+                width: 10px;
+                height: 10px;
+                border-radius: 2px;
+                flex-shrink: 0;
+                display: inline-block;
+              "
+            >
+            </span>
+            <span style="color: #111827">{{ item.name }}: {{ item.value }}%</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
