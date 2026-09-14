@@ -1,27 +1,29 @@
-<header class="dashboard-header">
-  <h2 class="titulo-dashboard">Compras</h2>
-  <div class="acciones-header">
-    <app-notifications-dropdown></app-notifications-dropdown>
-    <app-user-dropdown></app-user-dropdown>
+<div class="page-wrapper" [class.sidebar-colapsado]="sidebarColapsado">
+  <header class="dashboard-header">
+    <h2 class="titulo-dashboard">Compras</h2>
+    <div class="acciones-header">
+      <app-notifications-dropdown></app-notifications-dropdown>
+      <app-user-dropdown></app-user-dropdown>
+    </div>
+  </header>
+
+  <div class="container-fluid">
+    <app-compras-toolbar (search)="onSearch($event)" (add)="openAddForm()"></app-compras-toolbar>
+
+    <app-compras-table
+      [compras]="filteredCompras"
+      (edit)="openEditForm($event)"
+      (delete)="deleteCompra($event)"
+    >
+    </app-compras-table>
   </div>
-</header>
 
-<div class="container-fluid">
-  <app-compras-toolbar (search)="onSearch($event)" (add)="openAddForm()"></app-compras-toolbar>
-
-  <app-compras-table
-    [compras]="filteredCompras"
-    (edit)="openEditForm($event)"
-    (delete)="deleteCompra($event)"
+  <app-compra-form
+    [compra]="selectedCompra"
+    [mode]="formMode"
+    [visible]="showForm"
+    (save)="saveCompra($event)"
+    (close)="closeForm()"
   >
-  </app-compras-table>
+  </app-compra-form>
 </div>
-
-<app-compra-form
-  [compra]="selectedCompra"
-  [mode]="formMode"
-  [visible]="showForm"
-  (save)="saveCompra($event)"
-  (close)="closeForm()"
->
-</app-compra-form>

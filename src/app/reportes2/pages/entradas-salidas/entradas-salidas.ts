@@ -8,6 +8,7 @@ import { Movimiento } from '../../models/movimiento.interface';
 import { Columna } from '../../models/columna.interface';
 import { NotificationsDropdownComponent } from '../../../dashboard/components/notifications-dropdown/notifications-dropdown.component';
 import { UserDropdownComponent } from '../../../dashboard/components/user-dropdown/user-dropdown.component';
+import { SidebarService } from '../../../core/services/sidebar.service';
 
 @Component({
   selector: 'app-entradas-salidas',
@@ -54,7 +55,13 @@ export class EntradasSalidasPage2 implements OnInit {
   constructor(
     private reportesService: ReportesService,
     private excelService: ExcelService,
+    private sidebarService: SidebarService,
   ) {}
+
+  // ESTADO DEL SIDEBAR TOMADO DIRECTAMENTE DEL SERVICE COMO SIGNAL
+  get sidebarColapsado() {
+    return this.sidebarService.colapsado();
+  }
 
   ngOnInit(): void {
     this.movimientosOriginal = this.reportesService.getMovimientos();

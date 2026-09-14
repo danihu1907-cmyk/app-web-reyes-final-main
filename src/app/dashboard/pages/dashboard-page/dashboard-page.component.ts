@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common'; // ✅ importar CommonModule
+import { CommonModule } from '@angular/common'; // IMPORTAR COMMONMODULE
 import { NotificationsDropdownComponent } from '../../components/notifications-dropdown/notifications-dropdown.component';
 import { UserDropdownComponent } from '../../components/user-dropdown/user-dropdown.component';
 import { DashboardCardComponent } from '../../components/dashboard-card/dashboard-card.component';
@@ -7,7 +7,7 @@ import { SalesChartComponent } from '../../components/sales-chart/sales-chart.co
 import { ProductPercentageChartComponent } from '../../components/product-percentage-chart/product-percentage-chart.component';
 import { MonthlySalesChartComponent } from '../../components/monthly-sales-chart/monthly-sales-chart.component';
 import { ProductTableComponent } from '../../components/product-table/product-table.component';
-
+import { SidebarService } from '../../../core/services/sidebar.service';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -28,10 +28,16 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./dashboard-page.component.css'],
 })
 export class DashboardPageComponent {
-  // Tarjetas del dashboard
+  constructor(private sidebarService: SidebarService) {}
 
+  // ESTADO DEL SIDEBAR TOMADO DIRECTAMENTE DEL SERVICE COMO SIGNAL
+  get sidebarColapsado() {
+    return this.sidebarService.colapsado();
+  }
+
+  // Tarjetas del dashboard
   cards = [
-    { title: 'Ventas del día', value: '$1,500.00', percentage: 11.02, trend: 'up' },
+    { title: 'Ventas del dia', value: '$1,500.00', percentage: 11.02, trend: 'up' },
     { title: 'Stock Bajo', value: '15 Productos', percentage: -8.5, trend: 'down' },
     { title: 'Nuevos Proveedores', value: '1 Nuevo', percentage: 5.0, trend: 'up' },
     { title: 'Empleados Activos', value: '1 Empleado', percentage: 100.0, trend: 'up' },
@@ -41,10 +47,10 @@ export class DashboardPageComponent {
   dailySales = [
     { day: 'Lun', value: 120 },
     { day: 'Mar', value: 150 },
-    { day: 'Mié', value: 180 },
+    { day: 'Mie', value: 180 },
     { day: 'Jue', value: 200 },
     { day: 'Vie', value: 170 },
-    { day: 'Sáb', value: 220 },
+    { day: 'Sab', value: 220 },
     { day: 'Dom', value: 90 },
   ];
 
@@ -77,7 +83,7 @@ export class DashboardPageComponent {
   products = [
     { name: 'Arroz', units: 120 },
     { name: 'Aceite', units: 95 },
-    { name: 'Azúcar', units: 75 },
+    { name: 'Azucar', units: 75 },
     { name: 'Harina', units: 60 },
     { name: 'Mayonesa', units: 40 },
   ];

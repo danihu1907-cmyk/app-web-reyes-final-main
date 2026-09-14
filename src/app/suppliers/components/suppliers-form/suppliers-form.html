@@ -1,4 +1,4 @@
-<div class="offcanvas offcanvas-end" [class.show]="visible" tabindex="-1" style="width: 420px;">
+<div class="offcanvas offcanvas-end" [class.show]="visible" tabindex="-1" style="width: 420px">
   <div class="offcanvas-header border-bottom">
     <h5 class="offcanvas-title">
       {{ mode === 'create' ? 'Agregar Proveedor' : 'Actualizar Proveedor' }}
@@ -8,7 +8,6 @@
 
   <div class="offcanvas-body">
     <form (ngSubmit)="onSubmit()">
-
       <!-- ── Campos comunes ── -->
       <div class="mb-3">
         <label class="form-label">Dirección</label>
@@ -20,7 +19,11 @@
           name="direccion"
           placeholder="Ej: Av. Siempre Viva 123"
         />
-        <div class="text-danger" style="font-size:12px;margin-top:4px" *ngIf="errores['direccion']">
+        <div
+          class="text-danger"
+          style="font-size: 12px; margin-top: 4px"
+          *ngIf="errores['direccion']"
+        >
           {{ errores['direccion'] }}
         </div>
       </div>
@@ -36,7 +39,11 @@
           maxlength="10"
           placeholder="10 dígitos"
         />
-        <div class="text-danger" style="font-size:12px;margin-top:4px" *ngIf="errores['telefono']">
+        <div
+          class="text-danger"
+          style="font-size: 12px; margin-top: 4px"
+          *ngIf="errores['telefono']"
+        >
           {{ errores['telefono'] }}
         </div>
       </div>
@@ -70,7 +77,11 @@
             <label class="form-check-label" for="tipoIndependiente">Independiente</label>
           </div>
         </div>
-        <div class="text-danger" style="font-size:12px;margin-top:4px" *ngIf="errores['tipo_proveedor']">
+        <div
+          class="text-danger"
+          style="font-size: 12px; margin-top: 4px"
+          *ngIf="errores['tipo_proveedor']"
+        >
           {{ errores['tipo_proveedor'] }}
         </div>
       </div>
@@ -87,7 +98,11 @@
             name="razonSocial"
             placeholder="Ej: Abarrotes del Centro SA de CV"
           />
-          <div class="text-danger" style="font-size:12px;margin-top:4px" *ngIf="errores['razonSocial']">
+          <div
+            class="text-danger"
+            style="font-size: 12px; margin-top: 4px"
+            *ngIf="errores['razonSocial']"
+          >
             {{ errores['razonSocial'] }}
           </div>
         </div>
@@ -103,7 +118,7 @@
             maxlength="13"
             placeholder="Ej: ABC123456XYZ"
           />
-          <div class="text-danger" style="font-size:12px;margin-top:4px" *ngIf="errores['rfc']">
+          <div class="text-danger" style="font-size: 12px; margin-top: 4px" *ngIf="errores['rfc']">
             {{ errores['rfc'] }}
           </div>
         </div>
@@ -121,7 +136,11 @@
             name="nombre"
             placeholder="Nombre"
           />
-          <div class="text-danger" style="font-size:12px;margin-top:4px" *ngIf="errores['nombre']">
+          <div
+            class="text-danger"
+            style="font-size: 12px; margin-top: 4px"
+            *ngIf="errores['nombre']"
+          >
             {{ errores['nombre'] }}
           </div>
         </div>
@@ -136,7 +155,11 @@
             name="apellidoPaterno"
             placeholder="Apellido Paterno"
           />
-          <div class="text-danger" style="font-size:12px;margin-top:4px" *ngIf="errores['apellidoPaterno']">
+          <div
+            class="text-danger"
+            style="font-size: 12px; margin-top: 4px"
+            *ngIf="errores['apellidoPaterno']"
+          >
             {{ errores['apellidoPaterno'] }}
           </div>
         </div>
@@ -162,7 +185,11 @@
             name="tipoServicio"
             placeholder="Ej: Distribuidor local"
           />
-          <div class="text-danger" style="font-size:12px;margin-top:4px" *ngIf="errores['tipoServicio']">
+          <div
+            class="text-danger"
+            style="font-size: 12px; margin-top: 4px"
+            *ngIf="errores['tipoServicio']"
+          >
             {{ errores['tipoServicio'] }}
           </div>
         </div>
@@ -175,7 +202,6 @@
           {{ mode === 'create' ? 'Agregar' : 'Actualizar' }}
         </button>
       </div>
-
     </form>
   </div>
 </div>

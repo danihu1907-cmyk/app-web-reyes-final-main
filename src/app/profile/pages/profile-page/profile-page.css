@@ -1,6 +1,15 @@
 /* ====== PROFILE PAGE ====== */
-.dashboard-header {
+.page-wrapper {
   margin-left: 250px;
+  transition: margin-left 0.3s ease;
+}
+
+/* AJUSTE DE MARGEN CUANDO EL SIDEBAR ESTA COLAPSADO */
+.page-wrapper.sidebar-colapsado {
+  margin-left: 70px;
+}
+
+.dashboard-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -27,11 +36,17 @@
 
 /* ── Layout ── */
 .perfil-container {
-  margin-left: 270px;
+  margin-left: 20px;
   margin-right: 20px;
   display: flex;
   gap: 20px;
   align-items: flex-start;
+}
+
+.alerta-wrapper {
+  margin-left: 20px;
+  margin-right: 20px;
+  margin-bottom: 12px;
 }
 
 .perfil-sidebar {

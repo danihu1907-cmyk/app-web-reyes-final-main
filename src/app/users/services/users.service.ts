@@ -20,9 +20,7 @@ export class UsersService {
   constructor(private http: HttpClient) {}
 
   getUsuarios(): Observable<User[]> {
-    return this.http.get<any[]>(this.apiUrl).pipe(
-      map(data => data.map(u => this.fromAPI(u)))
-    );
+    return this.http.get<any[]>(this.apiUrl).pipe(map((data) => data.map((u) => this.fromAPI(u))));
   }
 
   createUsuario(user: User): Observable<any> {
@@ -40,25 +38,25 @@ export class UsersService {
   // API → interfaz Angular
   private fromAPI(u: any): User {
     return {
-      usuarioid:      u.usuarioId,
-      nombre:         u.nombreUsuario,
+      usuarioid: u.usuarioId,
+      nombre: u.nombreUsuario,
       apellidoPaterno: u.apellidoPaterno,
       apellidoMaterno: u.apellidoMaterno,
-      telefono:       u.telefono,
-      correo:         u.correoElectronico,
-      rol:            u.rol,
+      telefono: u.telefono,
+      correo: u.correoElectronico,
+      rol: u.rol,
     };
   }
 
   // Angular → DTO backend
   private toDTO(user: User) {
     const dto: any = {
-      NombreUsuario:      user.nombre,
-      ApellidoPaterno:    user.apellidoPaterno,
-      ApellidoMaterno:    user.apellidoMaterno,
-      Telefono:           user.telefono,
-      CorreoElectronico:  user.correo,
-      Rol:                user.rol,
+      NombreUsuario: user.nombre,
+      ApellidoPaterno: user.apellidoPaterno,
+      ApellidoMaterno: user.apellidoMaterno,
+      Telefono: user.telefono,
+      CorreoElectronico: user.correo,
+      Rol: user.rol,
     };
     if (user.contrasena) dto.Contrasena = user.contrasena;
     return dto;

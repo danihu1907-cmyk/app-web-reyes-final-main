@@ -5,6 +5,7 @@ import { NotificationsDropdownComponent } from '../../../dashboard/components/no
 import { UserDropdownComponent } from '../../../dashboard/components/user-dropdown/user-dropdown.component';
 import { ProfileService } from '../../services/profile.service';
 import { UserProfile, ChangePassword } from '../../models/user-profile.interface';
+import { SidebarService } from '../../../core/services/sidebar.service';
 
 @Component({
   selector: 'app-profile-page',
@@ -34,7 +35,7 @@ export class ProfilePage implements OnInit {
     { modulo: 'Usuarios', icono: 'bx-group', acceso: true },
     { modulo: 'Empleados', icono: 'bx-id-card', acceso: true },
     { modulo: 'Reportes', icono: 'bx-bar-chart-alt-2', acceso: true },
-    { modulo: 'Configuración', icono: 'bx-cog', acceso: true },
+    { modulo: 'Configuracion', icono: 'bx-cog', acceso: true },
   ];
 
   cambioContrasena: ChangePassword = {
@@ -48,7 +49,15 @@ export class ProfilePage implements OnInit {
   error = '';
   exito = '';
 
-  constructor(private profileService: ProfileService) {}
+  constructor(
+    private profileService: ProfileService,
+    private sidebarService: SidebarService,
+  ) {}
+
+  // ESTADO DEL SIDEBAR TOMADO DIRECTAMENTE DEL SERVICE COMO SIGNAL
+  get sidebarColapsado() {
+    return this.sidebarService.colapsado();
+  }
 
   ngOnInit(): void {
     // TODO: reemplazar 1 con el id real del usuario autenticado
@@ -96,13 +105,13 @@ export class ProfilePage implements OnInit {
 
   guardarContrasena(): void {
     if (this.cambioContrasena.contrasenaNueva !== this.cambioContrasena.confirmar) {
-      this.error = 'Las contraseñas no coinciden.';
+      this.error = 'Las contrasenas no coinciden.';
       return;
     }
     this.profileService.changePassword(this.usuario.idUsuario, this.cambioContrasena).subscribe({
       next: () => {
         this.mostrarCambioContrasena = false;
-        this.exito = 'Contraseña actualizada correctamente.';
+        this.exito = 'Contrasena actualizada correctamente.';
         this.cambioContrasena = { contrasenaActual: '', contrasenaNueva: '', confirmar: '' };
       },
     });

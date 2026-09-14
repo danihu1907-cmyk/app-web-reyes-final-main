@@ -1,0 +1,23 @@
+<div class="page-wrapper" [class.sidebar-colapsado]="sidebarColapsado">
+  <header class="dashboard-header">
+    <h2 class="titulo-dashboard">Roles</h2>
+    <div class="acciones-header">
+      <app-notifications-dropdown></app-notifications-dropdown>
+      <app-user-dropdown></app-user-dropdown>
+    </div>
+  </header>
+
+  <div class="container-fluid">
+    <app-roles-toolbar (search)="onSearch($event)" (add)="openAddForm()"></app-roles-toolbar>
+
+    <!-- 👇 filteredRoles() con paréntesis — es un signal, hay que invocarlo para leer su valor -->
+    <app-roles-table [roles]="filteredRoles()"></app-roles-table>
+  </div>
+
+  <!-- 👇 showForm() con paréntesis — es un signal, hay que invocarlo para leer su valor -->
+  <app-roles-form
+    [visible]="showForm()"
+    (save)="saveRol($event)"
+    (close)="closeForm()"
+  ></app-roles-form>
+</div>

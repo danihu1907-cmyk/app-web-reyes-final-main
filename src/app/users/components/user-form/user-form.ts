@@ -32,23 +32,38 @@ export class UserForm implements OnChanges {
 
   private buildForm(): FormGroup {
     return this.fb.group({
-      nombre:          [this.user.nombre,          [Validators.required, Validators.minLength(2)]],
-      apellidoPaterno: [this.user.apellidoPaterno,  [Validators.required, Validators.minLength(2)]],
+      nombre: [this.user.nombre, [Validators.required, Validators.minLength(2)]],
+      apellidoPaterno: [this.user.apellidoPaterno, [Validators.required, Validators.minLength(2)]],
       apellidoMaterno: [this.user.apellidoMaterno],
-      telefono:        [this.user.telefono,         [Validators.required, Validators.pattern(/^\d{10}$/)]],
-      correo:          [this.user.correo,           [Validators.required, Validators.email]],
-      contrasena:      [this.user.contrasena,       this.mode === 'create' ? [Validators.required, Validators.minLength(6)] : []],
-      rol:             [this.user.rol,              Validators.required],
+      telefono: [this.user.telefono, [Validators.required, Validators.pattern(/^\d{10}$/)]],
+      correo: [this.user.correo, [Validators.required, Validators.email]],
+      contrasena: [
+        this.user.contrasena,
+        this.mode === 'create' ? [Validators.required, Validators.minLength(6)] : [],
+      ],
+      rol: [this.user.rol, Validators.required],
     });
   }
 
   // Getters para el template
-  get nombre()          { return this.form.get('nombre'); }
-  get apellidoPaterno() { return this.form.get('apellidoPaterno'); }
-  get telefono()        { return this.form.get('telefono'); }
-  get correo()          { return this.form.get('correo'); }
-  get contrasena()      { return this.form.get('contrasena'); }
-  get rol()             { return this.form.get('rol'); }
+  get nombre() {
+    return this.form.get('nombre');
+  }
+  get apellidoPaterno() {
+    return this.form.get('apellidoPaterno');
+  }
+  get telefono() {
+    return this.form.get('telefono');
+  }
+  get correo() {
+    return this.form.get('correo');
+  }
+  get contrasena() {
+    return this.form.get('contrasena');
+  }
+  get rol() {
+    return this.form.get('rol');
+  }
 
   onSubmit() {
     if (this.form.invalid) {
@@ -64,6 +79,14 @@ export class UserForm implements OnChanges {
   }
 
   private getEmpty(): User {
-    return { nombre: '', apellidoPaterno: '', apellidoMaterno: '', telefono: '', correo: '', contrasena: '', rol: '' };
+    return {
+      nombre: '',
+      apellidoPaterno: '',
+      apellidoMaterno: '',
+      telefono: '',
+      correo: '',
+      contrasena: '',
+      rol: '',
+    };
   }
 }

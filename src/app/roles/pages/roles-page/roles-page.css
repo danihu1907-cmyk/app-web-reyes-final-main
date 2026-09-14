@@ -1,0 +1,58 @@
+/* ====== ROLES PAGE ====== */
+.page-wrapper {
+  margin-left: 250px;
+  transition: margin-left 0.3s ease;
+}
+
+/* AJUSTE DE MARGEN CUANDO EL SIDEBAR ESTA COLAPSADO */
+.page-wrapper.sidebar-colapsado {
+  margin-left: 70px;
+}
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background-color: #ffffff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.titulo-dashboard {
+  margin: 0;
+  font-size: var(--t-xl);
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  color: #111827;
+}
+
+.acciones-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.container-fluid {
+  margin-left: 20px;
+  padding-right: 20px;
+  margin-top: 30px;
+}
+
+app-roles-toolbar {
+  display: block;
+  margin-right: 20px;
+  margin-top: 20px;
+}
+
+app-roles-table {
+  display: block;
+  margin-right: 20px;
+}
+
+app-roles-form {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 9999;
+}

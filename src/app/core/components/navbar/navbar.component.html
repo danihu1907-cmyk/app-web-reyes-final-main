@@ -1,13 +1,17 @@
-<nav class="barra-lateral">
+<nav class="barra-lateral" [class.colapsada]="colapsado">
   <header>
     <div class="logo">
-      <img id="imagen" src="../../../../assets/images/logo.jpg" />
+      <div class="logo-header">
+        <img id="imagen" src="../../../../assets/images/logo.jpg" *ngIf="!colapsado" />
+        <button class="btn-hamburguesa" (click)="toggleColapso()">
+          <i class="bx bx-menu"></i>
+        </button>
+      </div>
     </div>
   </header>
-
   <div class="menu-barra">
     <ul class="enlaces-menu">
-      <!-- Items normales antes de Pedidos -->
+      <!-- ITEMS NORMALES ANTES DE PEDIDOS -->
       <li class="enlace-nav" *ngFor="let item of menuItems.slice(0, 3)">
         <a
           [routerLink]="item.path"
@@ -15,17 +19,13 @@
           [routerLinkActiveOptions]="{ exact: false }"
         >
           <i [class]="item.icon + ' icon'"></i>
-          <span class="texto nav-text">{{ item.label }}</span>
+          <span class="texto nav-text" *ngIf="!colapsado">{{ item.label }}</span>
         </a>
       </li>
-
-      <!-- Grupo Pedidos con subitems -->
+      <!-- GRUPO PEDIDOS CON SUBITEMS -->
+      <!-- FIX 1: ROUTERLINK NAVEGA A PEDIDOS -->
+      <!-- FIX 2: ROUTERLINKACTIVE DEPENDE DE LA RUTA ACTIVA NO DEL ESTADO ABIERTO/CERRADO -->
       <li class="enlace-nav grupo-pedidos">
-        <!-- 
-          FIX 1: Se agrega [routerLink]="'/pedidos'" para que navegue a la ruta de pedidos.
-          FIX 2: Se cambia [class.active-link]="pedidosAbierto" por routerLinkActive="active-link"
-                 para que el resaltado dependa de la ruta activa, no del estado abierto/cerrado.
-        -->
         <a
           [routerLink]="'/pedidos'"
           routerLinkActive="active-link"
@@ -34,16 +34,16 @@
           class="grupo-header"
         >
           <i class="bx bx-cart icon"></i>
-          <span class="texto nav-text">Pedidos</span>
+          <span class="texto nav-text" *ngIf="!colapsado">Pedidos</span>
           <i
+            *ngIf="!colapsado"
             class="bx chevron-pedidos"
             [ngClass]="pedidosAbierto ? 'bx-chevron-up' : 'bx-chevron-down'"
           ></i>
         </a>
       </li>
-
-      <!-- Subitems de Pedidos -->
-      <ul class="subitems-pedidos" *ngIf="pedidosAbierto">
+      <!-- SUBITEMS DE PEDIDOS -->
+      <ul class="subitems-pedidos" *ngIf="pedidosAbierto && !colapsado">
         <li *ngFor="let sub of pedidosSubItems">
           <a
             [routerLink]="sub.path"
@@ -55,8 +55,7 @@
           </a>
         </li>
       </ul>
-
-      <!-- Items normales después de Pedidos -->
+      <!-- ITEMS NORMALES DESPUES DE PEDIDOS -->
       <li class="enlace-nav" *ngFor="let item of menuItems.slice(3)">
         <a
           [routerLink]="item.path"
@@ -64,7 +63,7 @@
           [routerLinkActiveOptions]="{ exact: false }"
         >
           <i [class]="item.icon + ' icon'"></i>
-          <span class="texto nav-text">{{ item.label }}</span>
+          <span class="texto nav-text" *ngIf="!colapsado">{{ item.label }}</span>
         </a>
       </li>
     </ul>

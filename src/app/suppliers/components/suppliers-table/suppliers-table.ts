@@ -13,7 +13,17 @@ export class SuppliersTable {
   @Input() suppliers: Supplier[] = [];
   @Output() edit = new EventEmitter<Supplier>();
   @Output() delete = new EventEmitter<Supplier>();
+  @Output() addRepresentative = new EventEmitter<Supplier>();
 
-  onEdit(proveedor: Supplier) { this.edit.emit(proveedor); }
-  onDelete(proveedor: Supplier) { this.delete.emit(proveedor); }
+  onEdit(proveedor: Supplier) {
+    this.edit.emit(proveedor);
+  }
+
+  onDelete(proveedor: Supplier) {
+    this.delete.emit(proveedor);
+  }
+
+  onAddRepresentative(proveedor: Supplier) {
+    this.addRepresentative.emit(proveedor);
+  }
 }

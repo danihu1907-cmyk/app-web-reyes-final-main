@@ -1,0 +1,27 @@
+<div class="tablas-informacion">
+  <table>
+    <thead>
+      <tr>
+        <th>Clave</th>
+        <th>Nombre / Descripción</th>
+        <th>Estado</th>
+        <th>Fecha Creación</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let rol of roles">
+        <td>
+          {{ rol.claveRol.split('-')[0] }}-<strong>{{ rol.claveRol.split('-')[1] }}</strong>
+        </td>
+        <td>
+          <div class="rol-nombre">{{ rol.nombre }}</div>
+          <div class="rol-desc">{{ rol.descripcion }}</div>
+        </td>
+        <td>{{ rol.activo ? 'Activo' : 'Inactivo' }}</td>
+
+        <!-- 👇 Formatea la fecha de "2026-04-07T00:00:00" a "07/04/2026" -->
+        <td>{{ rol.fecha_creacion | date: 'dd/MM/yyyy' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,6 +1,14 @@
 /* ====== SUPPLIERS PAGE ====== */
-.dashboard-header {
+.page-wrapper {
   margin-left: 250px;
+  transition: margin-left 0.3s ease;
+}
+
+/* AJUSTE DE MARGEN CUANDO EL SIDEBAR ESTA COLAPSADO */
+.page-wrapper.sidebar-colapsado {
+  margin-left: 70px;
+}
+.dashboard-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -33,14 +41,12 @@
 
 app-suppliers-toolbar {
   display: block;
-  margin-left: 250px;
   margin-right: 20px;
   margin-top: 20px;
 }
 
 app-suppliers-table {
   display: block;
-  margin-left: 250px;
   margin-right: 20px;
 }
 

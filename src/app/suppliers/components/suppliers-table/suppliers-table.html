@@ -40,13 +40,25 @@
             {{ proveedor.tipoServicio }}
           </ng-container>
         </td>
-        <td>
-          <button class="btn-editar" (click)="onEdit(proveedor)">
-            <i class="bx bx-edit"></i>
-          </button>
-          <button class="btn-eliminar" (click)="onDelete(proveedor)">
-            <i class="bx bx-trash"></i>
-          </button>
+        <td class="td-operaciones">
+          <div class="btn-contenedor">
+            <!-- Agregar representante -->
+            <button
+              class="btn-representante"
+              title="Agregar representante"
+              (click)="onAddRepresentative(proveedor)"
+            >
+              <i class="bx bx-user-plus"></i>
+            </button>
+            <!-- Editar proveedor -->
+            <button class="btn-editar" (click)="onEdit(proveedor)">
+              <i class="bx bx-edit"></i>
+            </button>
+            <!-- Eliminar proveedor -->
+            <button class="btn-eliminar" (click)="onDelete(proveedor)">
+              <i class="bx bx-trash"></i>
+            </button>
+          </div>
         </td>
       </tr>
     </tbody>

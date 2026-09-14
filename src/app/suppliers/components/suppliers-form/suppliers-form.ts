@@ -57,13 +57,11 @@ export class SuppliersForm implements OnChanges {
     if (this.supplier.tipo_proveedor === 'EMPRESA') {
       if (!this.supplier.razonSocial?.trim())
         this.errores['razonSocial'] = 'La razón social es obligatoria.';
-      if (!this.supplier.rfc?.trim())
-        this.errores['rfc'] = 'El RFC es obligatorio.';
+      if (!this.supplier.rfc?.trim()) this.errores['rfc'] = 'El RFC es obligatorio.';
     }
 
     if (this.supplier.tipo_proveedor === 'INDEPENDIENTE') {
-      if (!this.supplier.nombre?.trim())
-        this.errores['nombre'] = 'El nombre es obligatorio.';
+      if (!this.supplier.nombre?.trim()) this.errores['nombre'] = 'El nombre es obligatorio.';
       if (!this.supplier.apellidoPaterno?.trim())
         this.errores['apellidoPaterno'] = 'El apellido paterno es obligatorio.';
       if (!this.supplier.tipoServicio?.trim())

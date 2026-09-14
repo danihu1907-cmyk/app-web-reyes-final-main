@@ -8,6 +8,7 @@ import { Order, OrdersService } from '../../services/orders.service';
 
 import { NotificationsDropdownComponent } from '../../../dashboard/components/notifications-dropdown/notifications-dropdown.component';
 import { UserDropdownComponent } from '../../../dashboard/components/user-dropdown/user-dropdown.component';
+import { SidebarService } from '../../../core/services/sidebar.service';
 
 @Component({
   selector: 'app-orders-page',
@@ -35,7 +36,15 @@ export class OrdersPage implements OnInit, OnDestroy {
 
   private refreshInterval: any;
 
-  constructor(private ordersService: OrdersService) {}
+  constructor(
+    private ordersService: OrdersService,
+    private sidebarService: SidebarService,
+  ) {}
+
+  // ESTADO DEL SIDEBAR TOMADO DIRECTAMENTE DEL SERVICE COMO SIGNAL
+  get sidebarColapsado() {
+    return this.sidebarService.colapsado();
+  }
 
   ngOnInit() {
     this.loadOrders();
@@ -60,7 +69,10 @@ export class OrdersPage implements OnInit, OnDestroy {
   }
 
   onSearch(term: string) {
-    if (!term.trim()) { this.filteredOrders = [...this.orders]; return; }
+    if (!term.trim()) {
+      this.filteredOrders = [...this.orders];
+      return;
+    }
     const t = term.toLowerCase();
     this.filteredOrders = this.orders.filter(
       (o) =>
@@ -68,7 +80,7 @@ export class OrdersPage implements OnInit, OnDestroy {
         o.estado.toLowerCase().includes(t) ||
         o.tipopedido.toLowerCase().includes(t) ||
         o.claveproveedor.toLowerCase().includes(t) ||
-        o.claveempleado.toLowerCase().includes(t)
+        o.claveempleado.toLowerCase().includes(t),
     );
   }
 
@@ -87,13 +99,19 @@ export class OrdersPage implements OnInit, OnDestroy {
   saveOrder(order: Order) {
     if (!this.isEditMode) {
       this.ordersService.createPedido(order).subscribe({
-        next: () => { this.loadOrders(); this.closeForm(); },
+        next: () => {
+          this.loadOrders();
+          this.closeForm();
+        },
         error: (err) => console.error('Error al crear pedido:', err),
       });
     } else {
       if (order.clavepedido) {
         this.ordersService.updatePedido(order.clavepedido, order).subscribe({
-          next: () => { this.loadOrders(); this.closeForm(); },
+          next: () => {
+            this.loadOrders();
+            this.closeForm();
+          },
           error: (err) => console.error('Error al actualizar pedido:', err),
         });
       }

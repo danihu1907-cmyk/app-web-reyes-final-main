@@ -7,25 +7,229 @@
         <th>Apellido Materno</th>
         <th>Teléfono</th>
         <th>Curp</th>
+        <th>Rol</th>
         <th>Operaciones</th>
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let employee of employees">
+      <!-- FILA EN GRIS Y OPACA CUANDO EL EMPLEADO ESTA INACTIVO -->
+      <tr *ngFor="let employee of employees" [class.fila-inactiva]="!employee.estado">
         <td>{{ employee.nombre }}</td>
         <td>{{ employee.apellido_paterno }}</td>
         <td>{{ employee.apellido_materno }}</td>
         <td>{{ employee.telefono }}</td>
         <td>{{ employee.curp }}</td>
+
+        <!-- 👇 Muestra el nombre del rol; si no tiene, muestra un badge gris -->
         <td>
-          <button class="btn-editar" (click)="onEdit(employee)">
-            <i class='bx bx-edit'></i>
-          </button>
-          <button class="btn-eliminar" (click)="onDelete(employee)">
-            <i class='bx bx-trash'></i>
-          </button>
+          <span *ngIf="employee.rolActual; else sinRol">
+            {{ employee.rolActual }}
+          </span>
+          <ng-template #sinRol>
+            <span class="badge-sin-rol">Sin rol</span>
+          </ng-template>
+        </td>
+
+        <td class="td-operaciones">
+          <div class="btn-contenedor">
+            <!-- BOTON VER HISTORIAL DE ROLES - AZUL -->
+            <button
+              class="btn-historial"
+              (click)="onVerHistorial(employee)"
+              title="Ver historial de roles"
+            >
+              <i class="bx bx-history"></i>
+            </button>
+
+            <!-- BOTON EDITAR - GRIS -->
+            <button class="btn-editar" (click)="onEdit(employee)" title="Editar empleado">
+              <i class="bx bx-edit"></i>
+            </button>
+
+            <!-- BOTON TOGGLE ESTADO - VERDE SI ACTIVO, NARANJA SI INACTIVO -->
+            <button
+              class="btn-toggle"
+              [class.btn-toggle-activo]="employee.estado"
+              [class.btn-toggle-inactivo]="!employee.estado"
+              (click)="onToggleEstado(employee)"
+              [title]="employee.estado ? 'Desactivar empleado' : 'Activar empleado'"
+            >
+              <i class="bx bx-power-off"></i>
+            </button>
+
+            <!-- BOTON ELIMINAR - ROJO -->
+            <button class="btn-eliminar" (click)="onDelete(employee)" title="Eliminar empleado">
+              <i class="bx bx-trash"></i>
+            </button>
+          </div>
         </td>
       </tr>
     </tbody>
   </table>
+</div>
+
+<!-- MODAL HISTORIAL DE ROLES -->
+<div
+  *ngIf="showHistorialModal()"
+  class="modal d-block"
+  tabindex="-1"
+  style="background: rgba(0, 0, 0, 0.4)"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg" style="border-radius: 10px; overflow: hidden">
+      <div class="modal-header" style="border-bottom: 1px solid #e5e7eb; padding: 20px 24px">
+        <h5
+          style="
+            margin: 0;
+            font-size: var(--t-lg);
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            color: #111827;
+          "
+        >
+          Historial de roles — {{ nombreEmpleadoHistorial() }}
+        </h5>
+      </div>
+
+      <div class="modal-body" style="padding: 24px">
+        <!-- CARGANDO -->
+        <p
+          *ngIf="cargandoHistorial()"
+          style="font-family: 'Poppins', sans-serif; font-size: var(--t-base); color: #6b7280"
+        >
+          Cargando historial...
+        </p>
+
+        <!-- ERROR -->
+        <p
+          *ngIf="errorHistorial()"
+          style="font-family: 'Poppins', sans-serif; font-size: var(--t-base); color: #dc3545"
+        >
+          {{ errorHistorial() }}
+        </p>
+
+        <!-- TABLA DE HISTORIAL -->
+        <table
+          *ngIf="!cargandoHistorial() && !errorHistorial()"
+          style="width: 100%; border-collapse: collapse"
+        >
+          <thead>
+            <tr>
+              <th
+                style="
+                  padding: 10px 14px;
+                  font-size: var(--t-sm);
+                  font-weight: 700;
+                  font-family: 'Poppins', sans-serif;
+                  color: #6b7280;
+                  border-bottom: 1px solid #e5e7eb;
+                  text-align: left;
+                  text-transform: uppercase;
+                "
+              >
+                Rol
+              </th>
+              <th
+                style="
+                  padding: 10px 14px;
+                  font-size: var(--t-sm);
+                  font-weight: 700;
+                  font-family: 'Poppins', sans-serif;
+                  color: #6b7280;
+                  border-bottom: 1px solid #e5e7eb;
+                  text-align: left;
+                  text-transform: uppercase;
+                "
+              >
+                Fecha Inicio
+              </th>
+              <th
+                style="
+                  padding: 10px 14px;
+                  font-size: var(--t-sm);
+                  font-weight: 700;
+                  font-family: 'Poppins', sans-serif;
+                  color: #6b7280;
+                  border-bottom: 1px solid #e5e7eb;
+                  text-align: left;
+                  text-transform: uppercase;
+                "
+              >
+                Fecha Fin
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let rol of historialEmpleado()">
+              <td
+                style="
+                  padding: 12px 14px;
+                  font-size: var(--t-base);
+                  font-family: 'Poppins', sans-serif;
+                  color: #111827;
+                  border-bottom: 1px solid #f1f1f1;
+                "
+              >
+                {{ rol.nombreRol }}
+              </td>
+              <td
+                style="
+                  padding: 12px 14px;
+                  font-size: var(--t-base);
+                  font-family: 'Poppins', sans-serif;
+                  color: #111827;
+                  border-bottom: 1px solid #f1f1f1;
+                "
+              >
+                {{ rol.fecha_inicio | date: 'dd/MM/yyyy' }}
+              </td>
+              <!-- FECHA FIN NULA SIGNIFICA QUE ES EL ROL ACTUAL -->
+              <td
+                style="
+                  padding: 12px 14px;
+                  font-size: var(--t-base);
+                  font-family: 'Poppins', sans-serif;
+                  border-bottom: 1px solid #f1f1f1;
+                "
+              >
+                <span *ngIf="rol.fecha_fin; else rolActual">
+                  {{ rol.fecha_fin | date: 'dd/MM/yyyy' }}
+                </span>
+                <ng-template #rolActual>
+                  <span style="color: #16a34a; font-weight: 600">Actual</span>
+                </ng-template>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div
+        class="modal-footer"
+        style="
+          border-top: 1px solid #e5e7eb;
+          padding: 16px 24px;
+          display: flex;
+          justify-content: flex-end;
+        "
+      >
+        <button
+          (click)="cerrarHistorial()"
+          style="
+            background-color: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            color: #374151;
+            font-size: var(--t-sm);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 10px 20px;
+            cursor: pointer;
+          "
+        >
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
 </div>

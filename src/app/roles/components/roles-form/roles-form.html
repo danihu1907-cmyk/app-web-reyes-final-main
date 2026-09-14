@@ -1,0 +1,57 @@
+<div class="offcanvas offcanvas-end" [class.show]="visible" tabindex="-1">
+  <div class="offcanvas-header">
+    <h5>Agregar Rol</h5>
+    <button type="button" class="btn-close" (click)="onClose()"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <form (ngSubmit)="onSubmit()">
+      <!-- ── NOMBRE ── -->
+      <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input
+          type="text"
+          class="form-control"
+          [class.is-invalid]="errores['nombre']"
+          [(ngModel)]="rol.nombre"
+          name="nombre"
+          placeholder="Ej: Cajero, Almacenista..."
+          (input)="limpiarError('nombre')"
+        />
+        <span class="error-message" *ngIf="errores['nombre']">
+          {{ errores['nombre'] }}
+        </span>
+      </div>
+
+      <!-- ── DESCRIPCIÓN ── -->
+      <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea
+          class="form-control"
+          [class.is-invalid]="errores['descripcion']"
+          [(ngModel)]="rol.descripcion"
+          name="descripcion"
+          placeholder="Describe las funciones de este rol..."
+          rows="3"
+          (input)="limpiarError('descripcion')"
+        ></textarea>
+        <span class="error-message" *ngIf="errores['descripcion']">
+          {{ errores['descripcion'] }}
+        </span>
+      </div>
+
+      <!-- ── BOTONES ── -->
+      <div class="d-flex gap-3 mt-4">
+        <button type="button" class="btn btn-danger flex-fill" (click)="onClose()">Cancelar</button>
+        <button type="submit" class="btn btn-primary flex-fill">Agregar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div
+  class="offcanvas-backdrop fade"
+  [class.show]="visible"
+  (click)="onClose()"
+  *ngIf="visible"
+></div>

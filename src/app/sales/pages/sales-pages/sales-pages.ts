@@ -5,6 +5,7 @@ import { SalesToolbar } from '../../components/sales-toolbar/sales-toolbar';
 import { SalesTable, Sale } from '../../components/sales-table/sales-table';
 import { NotificationsDropdownComponent } from '../../../dashboard/components/notifications-dropdown/notifications-dropdown.component';
 import { UserDropdownComponent } from '../../../dashboard/components/user-dropdown/user-dropdown.component';
+import { SidebarService } from '../../../core/services/sidebar.service';
 
 @Component({
   selector: 'app-sales-pages',
@@ -43,7 +44,15 @@ export class SalesPages {
 
   filteredSales: Sale[] = [...this.sales];
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private sidebarService: SidebarService,
+  ) {}
+
+  // ESTADO DEL SIDEBAR TOMADO DIRECTAMENTE DEL SERVICE COMO SIGNAL
+  get sidebarColapsado() {
+    return this.sidebarService.colapsado();
+  }
 
   onSearch(searchTerm: string): void {
     if (!searchTerm.trim()) {

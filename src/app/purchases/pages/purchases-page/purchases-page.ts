@@ -6,6 +6,7 @@ import { CompraForm } from '../../components/purchases-form/purchases-form';
 import { Compra } from '../../models/purchases.model';
 import { NotificationsDropdownComponent } from '../../../dashboard/components/notifications-dropdown/notifications-dropdown.component';
 import { UserDropdownComponent } from '../../../dashboard/components/user-dropdown/user-dropdown.component';
+import { SidebarService } from '../../../core/services/sidebar.service';
 
 @Component({
   standalone: true,
@@ -48,6 +49,12 @@ export class PurchasesPage {
     },
   ];
 
+  constructor(private sidebarService: SidebarService) {}
+
+  // ESTADO DEL SIDEBAR TOMADO DIRECTAMENTE DEL SERVICE COMO SIGNAL
+  get sidebarColapsado() {
+    return this.sidebarService.colapsado();
+  }
   filteredCompras: Compra[] = [...this.compras];
   selectedCompra: Compra = this.getEmpty();
   formMode: 'create' | 'edit' = 'create';

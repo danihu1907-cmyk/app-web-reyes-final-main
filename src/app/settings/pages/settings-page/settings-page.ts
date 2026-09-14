@@ -9,6 +9,7 @@ import { UnidadVenta } from '../../models/unidad-venta.interface';
 import { UnidadCompra } from '../../models/unidad-compra.interface';
 import { Categoria } from '../../models/categoria.interface';
 import { Impuesto } from '../../models/impuesto.interface';
+import { SidebarService } from '../../../core/services/sidebar.service';
 
 @Component({
   selector: 'app-settings-page',
@@ -24,7 +25,7 @@ export class SettingsPage implements OnInit {
     { id: 'unidades-medida', label: 'Unidades de medida', icono: 'bx-ruler' },
     { id: 'unidades-venta', label: 'Unidades de venta', icono: 'bx-purchase-tag' },
     { id: 'unidades-compra', label: 'Unidades de compra', icono: 'bx-cart' },
-    { id: 'categorias', label: 'Categorías', icono: 'bx-category' },
+    { id: 'categorias', label: 'Categorias', icono: 'bx-category' },
     { id: 'impuestos', label: 'Impuestos', icono: 'bx-receipt' },
   ];
 
@@ -40,7 +41,15 @@ export class SettingsPage implements OnInit {
   error = '';
   exito = '';
 
-  constructor(private settingsService: SettingsService) {}
+  constructor(
+    private settingsService: SettingsService,
+    private sidebarService: SidebarService,
+  ) {}
+
+  // ESTADO DEL SIDEBAR TOMADO DIRECTAMENTE DEL SERVICE COMO SIGNAL
+  get sidebarColapsado() {
+    return this.sidebarService.colapsado();
+  }
 
   ngOnInit(): void {
     this.cargarSeccion('unidades-medida');
@@ -199,7 +208,7 @@ export class SettingsPage implements OnInit {
   }
 
   eliminar(seccion: string, id: number): void {
-    if (!confirm('¿Estás seguro de eliminar este registro?')) return;
+    if (!confirm('Esta seguro de eliminar este registro?')) return;
     switch (seccion) {
       case 'unidades-medida':
         this.settingsService.deleteUnidadMedida(id).subscribe({

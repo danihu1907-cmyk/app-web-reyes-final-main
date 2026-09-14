@@ -1,4 +1,13 @@
 /* ====== LAYOUT PRINCIPAL ====== */
+.page-wrapper {
+  margin-left: 250px;
+  transition: margin-left 0.3s ease;
+}
+
+/* AJUSTE DE MARGEN CUANDO EL SIDEBAR ESTA COLAPSADO */
+.page-wrapper.sidebar-colapsado {
+  margin-left: 70px;
+}
 
 .titulo_de_la_pagina {
   background-color: #ffffff;
@@ -7,7 +16,6 @@
   align-items: center;
   padding: 20px;
   border-radius: 5px;
-  margin-left: 250px;
   margin-bottom: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
@@ -118,13 +126,13 @@ td {
 
 /* GRAFICAS */
 .cards-row {
-  margin-left: 250px;
   margin-top: 10px;
+  padding-right: 20px;
 }
 
 .charts-row {
-  margin-left: 290px;
-  /* 👈 alinea las columnas a la derecha */
+  margin-left: 40px;
+  padding-right: 20px;
 }
 
 .chart-left {
@@ -142,12 +150,27 @@ td {
 
 .chart-left-3 {
   width: 95%;
-  padding-left: 250px;
+  padding-left: 0;
   padding-right: 20px;
 }
 
+/* AJUSTE DE GRAFICAS CUANDO EL SIDEBAR ESTA COLAPSADO */
+.page-wrapper.sidebar-colapsado .chart-left {
+  width: 50%;
+  margin-left: 0;
+}
+
+.page-wrapper.sidebar-colapsado .char-left-2 {
+  width: 50%;
+  margin-left: 0;
+  transform: none;
+}
+
+.page-wrapper.sidebar-colapsado .charts-row {
+  margin-left: 0;
+}
+
 .dashboard-header {
-  margin-left: 250px;
   display: flex;
   justify-content: space-between;
   align-items: center;

@@ -5,7 +5,21 @@
   </div>
 
   <div class="offcanvas-body">
-    <form (ngSubmit)="onSubmit()">
+    <form>
+      <!-- 👇 Alerta de error del backend — se muestra cuando el backend rechaza el registro
+           Ejemplos: CURP duplicada, teléfono inválido según BD, etc. -->
+      <div *ngIf="errorBackend" class="error-backend-alert">
+        <i class="bx bx-error-circle"></i>
+        {{ errorBackend }}
+      </div>
+      <!-- 👆 FIN ALERTA BACKEND -->
+
+      <!-- ERROR LOCAL — SE MUESTRA CUANDO EL EMPLEADO YA EXISTE Y ESTA ACTIVO -->
+      <div *ngIf="errorLocal()" class="error-backend-alert">
+        <i class="bx bx-error-circle"></i>
+        {{ errorLocal() }}
+      </div>
+      <!-- FIN ERROR LOCAL -->
 
       <div class="mb-3">
         <label class="form-label">Nombre</label>
@@ -84,17 +98,240 @@
         </span>
       </div>
 
-      <button type="submit" class="btn btn-primary">
-        {{ mode === 'create' ? 'Agregar' : 'Actualizar' }}
-      </button>
+      <!-- 👇 SELECT DE ROL — carga dinámicamente desde el RolesService real (localhost:5041/api/Roles) -->
+      <div class="mb-3">
+        <label class="form-label">Rol</label>
 
+        <!-- Spinner mientras carga los roles -->
+        <div *ngIf="cargandoRoles" class="rol-loading">
+          <span class="rol-spinner"></span>
+          <span class="rol-loading-text">Cargando roles...</span>
+        </div>
+
+        <!-- Select visible cuando ya cargaron los roles -->
+        <select
+          *ngIf="!cargandoRoles"
+          class="form-control"
+          [class.is-invalid]="errores['rolId']"
+          [(ngModel)]="employee.rolId"
+          name="rolId"
+          (change)="limpiarError('rolId')"
+          [disabled]="mode === 'edit' && !employee.estado"
+        >
+          <!-- Opción vacía por defecto -->
+          <option [ngValue]="undefined" disabled>Seleccionar...</option>
+
+          <!-- 👇 Opciones reales desde la API — usa claveRol como valor e id -->
+          <option *ngFor="let rol of roles" [ngValue]="rol.claveRol">
+            {{ rol.nombre }}
+          </option>
+        </select>
+
+        <!-- AVISO CUANDO EL EMPLEADO ESTA INACTIVO Y EL ROL ESTA BLOQUEADO -->
+        <span
+          *ngIf="mode === 'edit' && !employee.estado"
+          style="font-size: 12px; color: #ea580c; margin-top: 4px; display: block"
+        >
+          No puedes cambiar el rol de un empleado inactivo.
+        </span>
+
+        <span class="error-message" *ngIf="errores['rolId']">
+          {{ errores['rolId'] }}
+        </span>
+      </div>
+      <!-- 👆 FIN SELECT ROL -->
+
+      <!-- 👇 Botón deshabilitado mientras se procesa para evitar doble submit -->
+      <!-- 👇 type="button" evita que el form dispare ngSubmit dos veces -->
+      <button type="button" class="btn btn-primary" [disabled]="enviando" (click)="onSubmit()">
+        <span
+          *ngIf="enviando"
+          class="rol-spinner"
+          style="width: 12px; height: 12px; border-width: 2px; margin-right: 6px"
+        ></span>
+        {{ enviando ? 'Guardando...' : mode === 'create' ? 'Agregar' : 'Actualizar' }}
+      </button>
     </form>
   </div>
 </div>
 
+<!-- 👇 Sin (click) en el backdrop — el click en backdrop ya no interfiere con el cierre del form -->
+<!-- El cierre se maneja solo desde el botón X del header -->
+<div class="offcanvas-backdrop fade" [class.show]="visible" *ngIf="visible"></div>
+
+<!-- MODAL CONFIRMACION CAMBIO DE ROL -->
 <div
-  class="offcanvas-backdrop fade"
-  [class.show]="visible"
-  (click)="onClose()"
-  *ngIf="visible"
-></div>
+  *ngIf="showConfirmRolModal"
+  class="modal d-block"
+  tabindex="-1"
+  style="background: rgba(0, 0, 0, 0.4); z-index: 1060"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg" style="border-radius: 10px; overflow: hidden">
+      <div class="modal-header" style="border-bottom: 1px solid #e5e7eb; padding: 20px 24px">
+        <h5
+          style="
+            margin: 0;
+            font-size: var(--t-lg);
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            color: #111827;
+          "
+        >
+          Confirmar cambio de rol
+        </h5>
+      </div>
+
+      <div
+        class="modal-body"
+        style="
+          padding: 24px;
+          font-family: 'Poppins', sans-serif;
+          font-size: var(--t-base);
+          color: #374151;
+        "
+      >
+        ¿Estás seguro que deseas cambiar el rol de este empleado?
+        <br /><br />
+        <span style="font-size: 12px; color: #6b7280">
+          El rol anterior quedará registrado en el historial con la fecha de hoy como fecha fin.
+        </span>
+      </div>
+
+      <div
+        class="modal-footer"
+        style="
+          border-top: 1px solid #e5e7eb;
+          padding: 16px 24px;
+          display: flex;
+          justify-content: flex-end;
+          gap: 10px;
+        "
+      >
+        <button
+          (click)="cancelarCambioRol()"
+          style="
+            background-color: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            color: #374151;
+            font-size: var(--t-sm);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 10px 20px;
+            cursor: pointer;
+          "
+        >
+          Cancelar
+        </button>
+        <button
+          (click)="confirmarCambioRol()"
+          style="
+            background-color: #2563eb;
+            border: none;
+            color: #ffffff;
+            font-size: var(--t-sm);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 10px 20px;
+            cursor: pointer;
+          "
+        >
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL REACTIVAR EMPLEADO INACTIVO ENCONTRADO POR CURP -->
+<div
+  *ngIf="showReactivarModal()"
+  class="modal d-block"
+  tabindex="-1"
+  style="background: rgba(0, 0, 0, 0.4); z-index: 1060"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg" style="border-radius: 10px; overflow: hidden">
+      <div class="modal-header" style="border-bottom: 1px solid #e5e7eb; padding: 20px 24px">
+        <h5
+          style="
+            margin: 0;
+            font-size: var(--t-lg);
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            color: #111827;
+          "
+        >
+          Empleado inactivo encontrado
+        </h5>
+      </div>
+
+      <div
+        class="modal-body"
+        style="
+          padding: 24px;
+          font-family: 'Poppins', sans-serif;
+          font-size: var(--t-base);
+          color: #374151;
+        "
+      >
+        Ya existe un empleado inactivo con esta CURP:
+        <br /><br />
+        <strong>
+          {{ empleadoInactivoEncontrado()?.nombre }}
+          {{ empleadoInactivoEncontrado()?.apellido_paterno }}
+        </strong>
+        <br /><br />
+        <span style="font-size: 12px; color: #6b7280">
+          ¿Deseas reactivarlo en lugar de crear uno nuevo?
+        </span>
+      </div>
+
+      <div
+        class="modal-footer"
+        style="
+          border-top: 1px solid #e5e7eb;
+          padding: 16px 24px;
+          display: flex;
+          justify-content: flex-end;
+          gap: 10px;
+        "
+      >
+        <button
+          (click)="cancelarReactivar()"
+          style="
+            background-color: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            color: #374151;
+            font-size: var(--t-sm);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 10px 20px;
+            cursor: pointer;
+          "
+        >
+          Cancelar
+        </button>
+        <button
+          (click)="confirmarReactivar()"
+          style="
+            background-color: #16a34a;
+            border: none;
+            color: #ffffff;
+            font-size: var(--t-sm);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 10px 20px;
+            cursor: pointer;
+          "
+        >
+          Reactivar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

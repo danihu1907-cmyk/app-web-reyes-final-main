@@ -16,6 +16,7 @@ import { ProfilePage } from './profile/pages/profile-page/profile-page';
 import { SettingsPage } from './settings/pages/settings-page/settings-page';
 import { DeliveriesPage } from './deliveries/pages/deliveries-page/deliveries-page';
 import { OrdersPage } from './orders/pages/orders-page/orders-page';
+import { RolesPage } from './roles/pages/roles-page/roles-page';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -30,13 +31,14 @@ export const routes: Routes = [
   { path: 'proveedores', component: SuppliersPages },
   { path: 'perfil', component: ProfilePage },
   { path: 'configuracion', component: SettingsPage },
+  { path: 'roles', component: RolesPage },
 
-  // Rutas de reportes
+  // RUTAS DE REPORTES
   { path: 'reportes2/stock', component: ReporteStockPage2 },
   { path: 'reportes2/entradas-salidas', component: EntradasSalidasPage2 },
   { path: 'reportes2/inventario', component: InventarioGananciasPage2 },
 
-  // Redirección por defecto a stock
+  // REDIRECCIÓN POR DEFECTO A STOCK
   { path: 'reportes', redirectTo: 'reportes2/stock', pathMatch: 'full' },
 
   { path: 'compras', component: PurchasesPage },

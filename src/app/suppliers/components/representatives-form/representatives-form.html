@@ -1,0 +1,101 @@
+<div class="offcanvas offcanvas-end" [class.show]="visible" tabindex="-1" style="width: 420px">
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title">Agregar representante</h5>
+    <button type="button" class="btn-close" (click)="onClose()"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <!-- ── Info del proveedor vinculado ── -->
+    <div class="proveedor-info mb-4">
+      <span class="proveedor-info-label">Proveedor</span>
+      <span class="proveedor-info-valor">{{ nombreProveedor }}</span>
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <!-- ── NOMBRE ── -->
+      <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input
+          type="text"
+          class="form-control"
+          [class.is-invalid]="errores['nombre']"
+          [(ngModel)]="rep.nombre"
+          name="nombre"
+          placeholder="Nombre"
+          (input)="limpiarError('nombre')"
+        />
+        <div class="text-danger" style="font-size: 12px; margin-top: 4px" *ngIf="errores['nombre']">
+          {{ errores['nombre'] }}
+        </div>
+      </div>
+
+      <!-- ── APELLIDO PATERNO ── -->
+      <div class="mb-3">
+        <label class="form-label">Apellido paterno</label>
+        <input
+          type="text"
+          class="form-control"
+          [class.is-invalid]="errores['apellidoPaterno']"
+          [(ngModel)]="rep.apellidoPaterno"
+          name="apellidoPaterno"
+          placeholder="Apellido paterno"
+          (input)="limpiarError('apellidoPaterno')"
+        />
+        <div
+          class="text-danger"
+          style="font-size: 12px; margin-top: 4px"
+          *ngIf="errores['apellidoPaterno']"
+        >
+          {{ errores['apellidoPaterno'] }}
+        </div>
+      </div>
+
+      <!-- ── APELLIDO MATERNO ── -->
+      <div class="mb-3">
+        <label class="form-label">Apellido materno</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="rep.apellidoMaterno"
+          name="apellidoMaterno"
+          placeholder="Apellido materno (opcional)"
+        />
+      </div>
+
+      <!-- ── TELÉFONO ── -->
+      <div class="mb-3">
+        <label class="form-label">Teléfono</label>
+        <input
+          type="tel"
+          class="form-control"
+          [class.is-invalid]="errores['telefono']"
+          [(ngModel)]="rep.telefono"
+          name="telefono"
+          maxlength="10"
+          placeholder="10 dígitos"
+          (input)="limpiarError('telefono')"
+        />
+        <div
+          class="text-danger"
+          style="font-size: 12px; margin-top: 4px"
+          *ngIf="errores['telefono']"
+        >
+          {{ errores['telefono'] }}
+        </div>
+      </div>
+
+      <!-- ── BOTONES ── -->
+      <div class="d-flex gap-3 mt-4">
+        <button type="button" class="btn btn-danger flex-fill" (click)="onClose()">Cancelar</button>
+        <button type="submit" class="btn btn-primary flex-fill">Agregar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div
+  class="offcanvas-backdrop fade"
+  [class.show]="visible"
+  (click)="onClose()"
+  *ngIf="visible"
+></div>

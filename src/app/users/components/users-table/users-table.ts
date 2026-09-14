@@ -13,6 +13,10 @@ export class UsersTable {
   @Output() edit = new EventEmitter<User>();
   @Output() delete = new EventEmitter<User>();
 
-  onEdit(user: User) { this.edit.emit(user); }
-  onDelete(user: User) { this.delete.emit(user); }
+  onEdit(user: User) {
+    this.edit.emit(user);
+  }
+  onDelete(user: User) {
+    this.delete.emit(user);
+  }
 }

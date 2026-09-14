@@ -1,6 +1,15 @@
 /* ====== NEW SALE PAGE ====== */
-.dashboard-header {
+.page-wrapper {
   margin-left: 250px;
+  transition: margin-left 0.3s ease;
+}
+
+/* AJUSTE DE MARGEN CUANDO EL SIDEBAR ESTA COLAPSADO */
+.page-wrapper.sidebar-colapsado {
+  margin-left: 70px;
+}
+
+.dashboard-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -33,7 +42,6 @@
 
 app-new-sale-toolbar {
   display: block;
-  margin-left: 250px;
   margin-right: 20px;
   margin-top: 20px;
 }
@@ -41,7 +49,6 @@ app-new-sale-toolbar {
 /* Contenedor relativo — la tabla y el resumen se posicionan dentro */
 .venta-contenedor {
   position: relative;
-  margin-left: 250px;
   margin-right: 20px;
   margin-top: 0;
 }

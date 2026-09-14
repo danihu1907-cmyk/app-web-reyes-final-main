@@ -1,13 +1,12 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
 import { DeliveriesToolbar } from '../../components/deliveries-toolbar/deliveries-toolbar';
 import { DeliveriesTable } from '../../components/deliveries-table/deliveries-table';
 import { DeliveryForm } from '../../components/delivery-form/delivery-form';
 import { Delivery, DeliveriesService } from '../../services/deliveries.service';
-
 import { NotificationsDropdownComponent } from '../../../dashboard/components/notifications-dropdown/notifications-dropdown.component';
 import { UserDropdownComponent } from '../../../dashboard/components/user-dropdown/user-dropdown.component';
+import { SidebarService } from '../../../core/services/sidebar.service';
 
 @Component({
   selector: 'app-deliveries-page',
@@ -35,7 +34,15 @@ export class DeliveriesPage implements OnInit, OnDestroy {
 
   private refreshInterval: any;
 
-  constructor(private deliveriesService: DeliveriesService) {}
+  constructor(
+    private deliveriesService: DeliveriesService,
+    private sidebarService: SidebarService,
+  ) {}
+
+  // ESTADO DEL SIDEBAR TOMADO DIRECTAMENTE DEL SERVICE COMO SIGNAL
+  get sidebarColapsado() {
+    return this.sidebarService.colapsado();
+  }
 
   ngOnInit() {
     this.loadDeliveries();
@@ -60,14 +67,17 @@ export class DeliveriesPage implements OnInit, OnDestroy {
   }
 
   onSearch(term: string) {
-    if (!term.trim()) { this.filteredDeliveries = [...this.deliveries]; return; }
+    if (!term.trim()) {
+      this.filteredDeliveries = [...this.deliveries];
+      return;
+    }
     const t = term.toLowerCase();
     this.filteredDeliveries = this.deliveries.filter(
       (d) =>
         d.claveentrega?.toLowerCase().includes(t) ||
         d.estado.toLowerCase().includes(t) ||
         d.tipo_entrega.toLowerCase().includes(t) ||
-        d.clavepedido.toLowerCase().includes(t)
+        d.clavepedido.toLowerCase().includes(t),
     );
   }
 
@@ -86,13 +96,19 @@ export class DeliveriesPage implements OnInit, OnDestroy {
   saveDelivery(delivery: Delivery) {
     if (this.formMode === 'create') {
       this.deliveriesService.createEntrega(delivery).subscribe({
-        next: () => { this.loadDeliveries(); this.closeForm(); },
+        next: () => {
+          this.loadDeliveries();
+          this.closeForm();
+        },
         error: (err) => console.error('Error al crear entrega:', err),
       });
     } else {
       if (delivery.claveentrega) {
         this.deliveriesService.updateEntrega(delivery.claveentrega, delivery).subscribe({
-          next: () => { this.loadDeliveries(); this.closeForm(); },
+          next: () => {
+            this.loadDeliveries();
+            this.closeForm();
+          },
           error: (err) => console.error('Error al actualizar entrega:', err),
         });
       }

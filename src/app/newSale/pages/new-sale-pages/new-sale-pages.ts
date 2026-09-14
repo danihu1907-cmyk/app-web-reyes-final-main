@@ -6,6 +6,7 @@ import { NewSaleToolbar } from '../../components/new-sale-toolbar/new-sale-toolb
 import { NewSaleSummary } from '../../components/new-sale-sumaryt/new-sale-sumaryt';
 import { NotificationsDropdownComponent } from '../../../dashboard/components/notifications-dropdown/notifications-dropdown.component';
 import { UserDropdownComponent } from '../../../dashboard/components/user-dropdown/user-dropdown.component';
+import { SidebarService } from '../../../core/services/sidebar.service';
 
 @Component({
   selector: 'app-new-sale-pages',
@@ -31,7 +32,15 @@ export class NewSalePage {
   efectivo: number = 0;
   private readonly TAX_RATE = 0.16; // 16% de impuestos
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private sidebarService: SidebarService,
+  ) {}
+
+  // ESTADO DEL SIDEBAR TOMADO DIRECTAMENTE DEL SERVICE COMO SIGNAL
+  get sidebarColapsado() {
+    return this.sidebarService.colapsado();
+  }
 
   get subtotal(): number {
     return this.items.reduce((sum, item) => sum + item.cantidad * item.precio, 0);
