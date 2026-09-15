@@ -84,7 +84,7 @@ export class EmployeeForm implements OnInit, OnChanges {
   ) {}
 
   ngOnInit(): void {
-    this.cargarRoles();
+    this.loadRoles();
   }
 
   // 👇 Se reactiva cuando el visible cambia a false (formulario cerrado)
@@ -109,7 +109,7 @@ export class EmployeeForm implements OnInit, OnChanges {
   }
 
   // 👇 Carga roles reales desde la API; si falla, el select queda vacío con mensaje de error
-  cargarRoles(): void {
+  loadRoles(): void {
     this.cargandoRoles = true;
     this.rolesService.getRoles().subscribe({
       next: (data) => {
@@ -129,7 +129,7 @@ export class EmployeeForm implements OnInit, OnChanges {
     if (this.errores[campo]) delete this.errores[campo];
   }
 
-  validarCampos(): boolean {
+  validateFields(): boolean {
     this.errores = {};
 
     if (!this.employee.nombre?.trim()) this.errores['nombre'] = 'El nombre es obligatorio.';
@@ -167,14 +167,14 @@ export class EmployeeForm implements OnInit, OnChanges {
     console.log('SUBMIT — enviando:', this.enviando);
     if (this.enviando) return;
 
-    if (!this.validarCampos()) return;
+    if (!this.validateFields()) return;
 
     // LIMPIAR ERROR LOCAL AL INTENTAR NUEVO SUBMIT
     this.errorLocal.set(null);
 
     // SI ES MODO CREAR VERIFICAR SI YA EXISTE UN EMPLEADO CON ESA CURP
     if (this.mode === 'create') {
-      this.empleadosService.buscarPorCurp(this.employee.curp).subscribe({
+      this.empleadosService.searchByCurp(this.employee.curp).subscribe({
         next: (empleadoExistente) => {
           console.log('EMPLEADO ENCONTRADO:', empleadoExistente);
 
@@ -196,11 +196,11 @@ export class EmployeeForm implements OnInit, OnChanges {
             return;
           }
           // SI NO EXISTE CREAR NORMALMENTE
-          this.crearEmpleado();
+          this.createEmployee();
         },
         error: () => {
           // SI FALLA LA BUSQUEDA INTENTAR CREAR DE TODAS FORMAS
-          this.crearEmpleado();
+          this.createEmployee();
         },
       });
       return;
@@ -223,7 +223,7 @@ export class EmployeeForm implements OnInit, OnChanges {
   }
 
   // CREA EL EMPLEADO NORMALMENTE
-  private crearEmpleado() {
+  private createEmployee() {
     this.enviando = true;
     this.employee.telefono = this.employee.telefono.replace(/\D/g, '');
     this.employee.curp = this.employee.curp.toUpperCase();
@@ -232,7 +232,7 @@ export class EmployeeForm implements OnInit, OnChanges {
 
   // CONFIRMA REACTIVAR AL EMPLEADO INACTIVO ENCONTRADO POR CURP
   // EMITE EL EMPLEADO COMPLETO CON ROL ACTUAL Y EL ROL SELECCIONADO EN EL FORMULARIO
-  confirmarReactivar() {
+  confirmReactivate() {
     // LEER EL SIGNAL CON () PARA OBTENER EL VALOR ACTUAL
     this.showReactivarModal.set(false);
     console.log('ROL SELECCIONADO AL REACTIVAR:', this.employee.rolId);
@@ -247,13 +247,13 @@ export class EmployeeForm implements OnInit, OnChanges {
   }
 
   // CANCELA LA REACTIVACION Y CIERRA EL MODAL
-  cancelarReactivar() {
+  cancelReactivate() {
     this.showReactivarModal.set(false);
     this.empleadoInactivoEncontrado.set(null);
   }
 
   // CONFIRMA EL CAMBIO DE ROL DESDE EL MODAL
-  confirmarCambioRol() {
+  confirmRoleChange() {
     this.showConfirmRolModal = false;
     this.enviando = true;
 
@@ -273,7 +273,7 @@ export class EmployeeForm implements OnInit, OnChanges {
   }
 
   // CANCELA EL CAMBIO DE ROL Y RESTAURA EL ROL ORIGINAL
-  cancelarCambioRol() {
+  cancelRoleChange() {
     this.showConfirmRolModal = false;
     this.employee.rolId = this.rolOriginal;
   }

@@ -45,7 +45,7 @@
       <div class="info-card">
         <div class="card-header-row">
           <h3 class="card-titulo">Datos personales</h3>
-          <button class="btn-editar-perfil" *ngIf="!modoEdicion" (click)="activarEdicion()">
+          <button class="btn-editar-perfil" *ngIf="!modoEdicion" (click)="enableEditing()">
             <i class="bx bx-edit"></i> Editar
           </button>
         </div>
@@ -92,8 +92,8 @@
           </div>
         </div>
         <div class="form-acciones" *ngIf="modoEdicion">
-          <button class="btn-secondary" (click)="cancelarEdicion()">Cancelar</button>
-          <button class="btn-primary" (click)="guardarPerfil()">Guardar cambios</button>
+          <button class="btn-secondary" (click)="cancelEditing()">Cancelar</button>
+          <button class="btn-primary" (click)="saveProfile()">Guardar cambios</button>
         </div>
       </div>
 
@@ -137,7 +137,7 @@
             />
           </div>
           <div class="campo campo-full form-acciones">
-            <button class="btn-primary" (click)="guardarContrasena()">Guardar contraseña</button>
+            <button class="btn-primary" (click)="savePassword()">Guardar contraseña</button>
           </div>
         </div>
       </div>

@@ -29,7 +29,7 @@ export class LoginService {
   }
 
   // Guarda el usuario en sessionStorage
-  guardarSesion(usuario: LoginResponse['usuario']) {
+  saveSession(usuario: LoginResponse['usuario']) {
     sessionStorage.setItem('usuario', JSON.stringify(usuario));
   }
 

@@ -41,7 +41,7 @@ export class RepresentativesForm implements OnChanges {
     if (this.errores[campo]) delete this.errores[campo];
   }
 
-  validarCampos(): boolean {
+  validateFields(): boolean {
     this.errores = {};
 
     if (!this.rep.nombre?.trim()) this.errores['nombre'] = 'El nombre es obligatorio.';
@@ -57,7 +57,7 @@ export class RepresentativesForm implements OnChanges {
   }
 
   onSubmit() {
-    if (!this.validarCampos()) return;
+    if (!this.validateFields()) return;
     this.rep.claveProveedor = this.proveedor?.claveProveedor ?? '';
     this.rep.telefono = this.rep.telefono.replace(/\D/g, '');
     this.save.emit({ ...this.rep });

@@ -36,7 +36,7 @@ export class NavbarComponent {
     { path: '/proveedores', icon: 'bx bx-user', label: 'Proveedores' },
     { path: '/empleados', icon: 'bx bx-user', label: 'Empleados' },
     { path: '/roles', icon: 'bx bx-shield', label: 'Roles' },
-    { path: '/reportes2/stock', icon: 'bx bx-package', label: 'Reportes' },
+    { path: '/reports/stock', icon: 'bx bx-package', label: 'Reportes' },
     { path: '/usuarios', icon: 'bx bx-group', label: 'Usuarios' },
   ];
 
@@ -51,7 +51,7 @@ export class NavbarComponent {
   }
 
   // ALTERNA ENTRE EXPANDIDO Y COLAPSADO USANDO EL SERVICE
-  toggleColapso() {
+  toggleCollapse() {
     this.sidebarService.toggleSidebar();
   }
 }

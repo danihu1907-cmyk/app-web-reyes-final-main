@@ -24,7 +24,7 @@ export class RolesForm {
     if (this.errores[campo]) delete this.errores[campo];
   }
 
-  validarCampos(): boolean {
+  validateFields(): boolean {
     this.errores = {};
 
     if (!this.rol.nombre?.trim()) this.errores['nombre'] = 'El nombre del rol es obligatorio.';
@@ -36,7 +36,7 @@ export class RolesForm {
   }
 
   onSubmit() {
-    if (!this.validarCampos()) return;
+    if (!this.validateFields()) return;
     // fecha_creacion y activo se inyectan aquí internamente antes de emitir
     this.save.emit({
       ...this.rol,

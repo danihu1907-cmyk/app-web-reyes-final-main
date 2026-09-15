@@ -1,0 +1,24 @@
+<div class="page-wrapper" [class.sidebar-colapsado]="sidebarColapsado">
+  <div class="dashboard-header">
+    <h1 class="titulo-dashboard">Entradas y Salidas</h1>
+    <div class="acciones-header">
+      <app-notifications-dropdown></app-notifications-dropdown>
+      <app-user-dropdown></app-user-dropdown>
+    </div>
+  </div>
+
+  <div class="container-fluid">
+    <app-report-toolbar
+      [opcionesOrden]="opcionesOrden"
+      [opcionesTipo]="opcionesTipo"
+      [mostrarDescargar]="true"
+      [mostrarTipo]="true"
+      (buscar)="onSearch($event)"
+      (ordenar)="onSort($event)"
+      (filtrarTipo)="onFilterType($event)"
+      (descargar)="onDownload()"
+    ></app-report-toolbar>
+
+    <app-report-table [columnas]="columnas" [datos]="movimientosFiltrados"></app-report-table>
+  </div>
+</div>

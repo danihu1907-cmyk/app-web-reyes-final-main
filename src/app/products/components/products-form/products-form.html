@@ -5,7 +5,7 @@
 
   <div class="offcanvas-header border-bottom">
     <h5 class="offcanvas-title">
-      {{ mode === 'create' ? 'Agregar Producto' : 'Actualizar Producto' }}
+      {{ mode === 'create' ? 'Agregar ReportProduct' : 'Actualizar ReportProduct' }}
     </h5>
     <button type="button"
             class="btn-close"
@@ -74,15 +74,15 @@
                name="codigo_barras" required>
       </div>
 
-      <!-- Tipo de Producto -->
+      <!-- Tipo de ReportProduct -->
       <div class="mb-4">
-        <label class="form-label fw-semibold">Tipo de Producto</label>
+        <label class="form-label fw-semibold">Tipo de ReportProduct</label>
         <input type="text" maxlength="15" class="form-control"
                [(ngModel)]="product.tipo_producto"
                name="tipo_producto" required>
       </div>
 
-      <!-- Clave Categoria -->
+      <!-- Clave Category -->
       <div class="mb-4">
         <label class="form-label fw-semibold">Clave Categoría</label>
         <input type="text" maxlength="18" class="form-control"

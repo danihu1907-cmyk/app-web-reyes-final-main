@@ -47,7 +47,7 @@ export class LoginForm {
 
     this.loginService.login(email, password).subscribe({
       next: (res) => {
-        this.loginService.guardarSesion(res.usuario);
+        this.loginService.saveSession(res.usuario);
         this.cargando = false;
         this.nombreUsuario = res.usuario.nombreUsuario;
         this.mostrarBienvenida = true;
