@@ -218,7 +218,7 @@ export class EmployeesPage implements OnInit {
 
   // REACTIVA UN EMPLEADO INACTIVO ENCONTRADO POR CURP
   // COMPARA CLAVEROL VS CLAVEROL - NO NOMBREROL VS CLAVEROL
-  onReactivarEmpleado(evento: {
+  onReactivateEmployee(evento: {
     empleado: EmpleadoConRol;
     rolSeleccionado: string | number | undefined;
   }) {
@@ -328,7 +328,7 @@ export class EmployeesPage implements OnInit {
   }
 
   // CONFIRMA LA DESACTIVACION DEL EMPLEADO
-  confirmDesactivar() {
+  confirmDeactivate() {
     if (this.employeeToDesactivar()) {
       this.showDesactivarModal.set(false);
       this.ejecutarToggle(this.employeeToDesactivar()!, false);
@@ -337,7 +337,7 @@ export class EmployeesPage implements OnInit {
   }
 
   // CANCELA LA DESACTIVACION DEL EMPLEADO
-  cancelDesactivar() {
+  cancelDeactivate() {
     this.showDesactivarModal.set(false);
     this.employeeToDesactivar.set(null);
   }

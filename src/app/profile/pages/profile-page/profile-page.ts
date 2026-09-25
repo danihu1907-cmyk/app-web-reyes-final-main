@@ -73,17 +73,17 @@ export class ProfilePage implements OnInit {
     return (nombre?.charAt(0) ?? '') + (apellido?.charAt(0) ?? '');
   }
 
-  activarEdicion(): void {
+  enableEditing(): void {
     this.modoEdicion = true;
     this.exito = '';
     this.error = '';
   }
 
-  cancelarEdicion(): void {
+  cancelEditing(): void {
     this.modoEdicion = false;
   }
 
-  guardarPerfil(): void {
+  saveProfile(): void {
     this.profileService.updatePerfil(this.usuario.idUsuario, this.usuario).subscribe({
       next: () => {
         this.modoEdicion = false;
@@ -103,7 +103,7 @@ export class ProfilePage implements OnInit {
     this.exito = '';
   }
 
-  guardarContrasena(): void {
+  savePassword(): void {
     if (this.cambioContrasena.contrasenaNueva !== this.cambioContrasena.confirmar) {
       this.error = 'Las contrasenas no coinciden.';
       return;

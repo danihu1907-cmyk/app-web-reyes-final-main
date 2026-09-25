@@ -41,7 +41,7 @@ export class SuppliersForm implements OnChanges {
     this.errores = {};
   }
 
-  validarCampos(): boolean {
+  validateFields(): boolean {
     this.errores = {};
 
     if (!this.supplier.direccion?.trim())
@@ -72,7 +72,7 @@ export class SuppliersForm implements OnChanges {
   }
 
   onSubmit() {
-    if (!this.validarCampos()) return;
+    if (!this.validateFields()) return;
     this.supplier.telefono = this.supplier.telefono.replace(/\D/g, '');
     this.save.emit({ ...this.supplier });
   }

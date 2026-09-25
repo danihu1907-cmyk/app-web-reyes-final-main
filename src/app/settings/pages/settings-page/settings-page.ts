@@ -4,11 +4,11 @@ import { FormsModule } from '@angular/forms';
 import { NotificationsDropdownComponent } from '../../../dashboard/components/notifications-dropdown/notifications-dropdown.component';
 import { UserDropdownComponent } from '../../../dashboard/components/user-dropdown/user-dropdown.component';
 import { SettingsService } from '../../services/settings.service';
-import { UnidadMedida } from '../../models/unidad-medida.interface';
-import { UnidadVenta } from '../../models/unidad-venta.interface';
-import { UnidadCompra } from '../../models/unidad-compra.interface';
-import { Categoria } from '../../models/categoria.interface';
-import { Impuesto } from '../../models/impuesto.interface';
+import { MeasurementUnit } from '../../models/measurement-unit.interface';
+import { SaleUnit } from '../../models/sale-unit.interface';
+import { PurchaseUnit } from '../../models/purchase-unit.interface';
+import { Category } from '../../models/category.interface';
+import { Tax } from '../../models/tax.interface';
 import { SidebarService } from '../../../core/services/sidebar.service';
 
 @Component({
@@ -29,11 +29,11 @@ export class SettingsPage implements OnInit {
     { id: 'impuestos', label: 'Impuestos', icono: 'bx-receipt' },
   ];
 
-  unidadesMedida: UnidadMedida[] = [];
-  unidadesVenta: UnidadVenta[] = [];
-  unidadesCompra: UnidadCompra[] = [];
-  categorias: Categoria[] = [];
-  impuesto: Impuesto = { porcentaje: 16 };
+  unidadesMedida: MeasurementUnit[] = [];
+  unidadesVenta: SaleUnit[] = [];
+  unidadesCompra: PurchaseUnit[] = [];
+  categorias: Category[] = [];
+  impuesto: Tax = { porcentaje: 16 };
 
   mostrarModal = false;
   nuevoItem: any = {};
@@ -52,17 +52,17 @@ export class SettingsPage implements OnInit {
   }
 
   ngOnInit(): void {
-    this.cargarSeccion('unidades-medida');
+    this.loadSection('unidades-medida');
   }
 
   cambiarSeccion(id: string): void {
     this.seccionActiva = id;
     this.error = '';
     this.exito = '';
-    this.cargarSeccion(id);
+    this.loadSection(id);
   }
 
-  cargarSeccion(id: string): void {
+  loadSection(id: string): void {
     switch (id) {
       case 'unidades-medida':
         this.settingsService
@@ -103,15 +103,15 @@ export class SettingsPage implements OnInit {
     this.nuevoItem = {};
   }
 
-  guardarItem(): void {
+  saveItem(): void {
     if (this.itemEditando) {
-      this.editarItem();
+      this.editItem();
     } else {
-      this.crearItem();
+      this.createItem();
     }
   }
 
-  crearItem(): void {
+  createItem(): void {
     switch (this.seccionActiva) {
       case 'unidades-medida':
         this.settingsService.createUnidadMedida(this.nuevoItem).subscribe({
@@ -152,7 +152,7 @@ export class SettingsPage implements OnInit {
     }
   }
 
-  editarItem(): void {
+  editItem(): void {
     switch (this.seccionActiva) {
       case 'unidades-medida':
         this.settingsService
@@ -207,7 +207,7 @@ export class SettingsPage implements OnInit {
     }
   }
 
-  eliminar(seccion: string, id: number): void {
+  removeItem(seccion: string, id: number): void {
     if (!confirm('Esta seguro de eliminar este registro?')) return;
     switch (seccion) {
       case 'unidades-medida':
@@ -245,10 +245,10 @@ export class SettingsPage implements OnInit {
     }
   }
 
-  guardarImpuesto(): void {
+  saveTax(): void {
     this.settingsService.updateImpuesto(this.impuesto).subscribe({
       next: () => {
-        this.exito = 'Impuesto actualizado correctamente.';
+        this.exito = 'Tax actualizado correctamente.';
       },
     });
   }

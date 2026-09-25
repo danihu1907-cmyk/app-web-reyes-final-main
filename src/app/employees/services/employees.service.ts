@@ -127,7 +127,7 @@ export class EmployeesService {
 
   // BUSCA UN EMPLEADO POR SU CURP — GET api/Empleado/buscarPorCurp/{curp}
   // REGRESA EmpleadoConRol PARA OBTENER EL ROL ACTUAL DEL EMPLEADO
-  buscarPorCurp(curp: string): Observable<EmpleadoConRol | null> {
+  searchByCurp(curp: string): Observable<EmpleadoConRol | null> {
     return this.http.get<EmpleadoConRol | null>(`${this.apiUrl}/buscarPorCurp/${curp}`);
   }
 }

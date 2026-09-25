@@ -32,7 +32,7 @@
   (save)="saveEmployee($event)"
   (close)="closeForm()"
   (cambiarRol)="onCambiarRol($event)"
-  (reactivarEmpleado)="onReactivarEmpleado($event)"
+  (reactivarEmpleado)="onReactivateEmployee($event)"
 >
 </app-employee-form>
 
@@ -176,7 +176,7 @@
         "
       >
         <button
-          (click)="cancelDesactivar()"
+          (click)="cancelDeactivate()"
           style="
             background-color: #f3f4f6;
             border: 1px solid #e5e7eb;
@@ -192,7 +192,7 @@
           Cancelar
         </button>
         <button
-          (click)="confirmDesactivar()"
+          (click)="confirmDeactivate()"
           style="
             background-color: #ea580c;
             border: none;

@@ -61,7 +61,7 @@
                   </button>
                   <button
                     class="btn-eliminar"
-                    (click)="eliminar('unidades-medida', u.idUnidadMedida)"
+                    (click)="removeItem('unidades-medida', u.idUnidadMedida)"
                   >
                     <i class="bx bx-trash"></i>
                   </button>
@@ -103,7 +103,7 @@
                   </button>
                   <button
                     class="btn-eliminar"
-                    (click)="eliminar('unidades-venta', u.idUnidadVenta)"
+                    (click)="removeItem('unidades-venta', u.idUnidadVenta)"
                   >
                     <i class="bx bx-trash"></i>
                   </button>
@@ -145,7 +145,7 @@
                   </button>
                   <button
                     class="btn-eliminar"
-                    (click)="eliminar('unidades-compra', u.idUnidadCompra)"
+                    (click)="removeItem('unidades-compra', u.idUnidadCompra)"
                   >
                     <i class="bx bx-trash"></i>
                   </button>
@@ -181,7 +181,7 @@
                   <button class="btn-editar" (click)="abrirModal(c)">
                     <i class="bx bx-edit"></i>
                   </button>
-                  <button class="btn-eliminar" (click)="eliminar('categorias', c.idCategoria)">
+                  <button class="btn-eliminar" (click)="removeItem('categorias', c.idCategoria)">
                     <i class="bx bx-trash"></i>
                   </button>
                 </td>
@@ -204,7 +204,7 @@
               type="number"
               [(ngModel)]="impuesto.porcentaje"
             />
-            <button class="btn-agregar" (click)="guardarImpuesto()">Guardar</button>
+            <button class="btn-agregar" (click)="saveTax()">Guardar</button>
           </div>
           <p class="impuesto-aviso">Este valor se aplica en DetalleVenta y DetalleCompraDirecta.</p>
         </div>
@@ -267,7 +267,7 @@
   </div>
   <div class="modal-footer">
     <button class="btn-secondary" (click)="cerrarModal()">Cancelar</button>
-    <button class="btn-primary" (click)="guardarItem()">
+    <button class="btn-primary" (click)="saveItem()">
       {{ itemEditando ? 'Actualizar' : 'Guardar' }}
     </button>
   </div>

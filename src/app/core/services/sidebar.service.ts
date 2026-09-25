@@ -11,7 +11,7 @@ export class SidebarService {
     this.colapsado.set(!this.colapsado());
   }
 
-  isColapsado(): boolean {
+  isCollapsed(): boolean {
     return this.colapsado();
   }
 }

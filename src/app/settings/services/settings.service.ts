@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
-import { UnidadMedida } from '../models/unidad-medida.interface';
-import { UnidadVenta } from '../models/unidad-venta.interface';
-import { UnidadCompra } from '../models/unidad-compra.interface';
-import { Categoria } from '../models/categoria.interface';
-import { Impuesto } from '../models/impuesto.interface';
+import { MeasurementUnit } from '../models/measurement-unit.interface';
+import { SaleUnit } from '../models/sale-unit.interface';
+import { PurchaseUnit } from '../models/purchase-unit.interface';
+import { Category } from '../models/category.interface';
+import { Tax } from '../models/tax.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -16,8 +16,8 @@ export class SettingsService {
   constructor(private http: HttpClient) {}
 
   // ── Unidades de medida ──────────────────────────────────────
-  getUnidadesMedida(): Observable<UnidadMedida[]> {
-    // TODO: return this.http.get<UnidadMedida[]>(`${this.apiUrl}/unidades-medida`);
+  getUnidadesMedida(): Observable<MeasurementUnit[]> {
+    // TODO: return this.http.get<MeasurementUnit[]>(`${this.apiUrl}/unidades-medida`);
     return of([
       {
         idUnidadMedida: 1,
@@ -31,14 +31,14 @@ export class SettingsService {
     ]);
   }
 
-  createUnidadMedida(data: Partial<UnidadMedida>): Observable<UnidadMedida> {
-    // TODO: return this.http.post<UnidadMedida>(`${this.apiUrl}/unidades-medida`, data);
-    return of({ idUnidadMedida: Date.now(), estado: true, ...data } as UnidadMedida);
+  createUnidadMedida(data: Partial<MeasurementUnit>): Observable<MeasurementUnit> {
+    // TODO: return this.http.post<MeasurementUnit>(`${this.apiUrl}/unidades-medida`, data);
+    return of({ idUnidadMedida: Date.now(), estado: true, ...data } as MeasurementUnit);
   }
 
-  updateUnidadMedida(id: number, data: Partial<UnidadMedida>): Observable<UnidadMedida> {
-    // TODO: return this.http.put<UnidadMedida>(`${this.apiUrl}/unidades-medida/${id}`, data);
-    return of(data as UnidadMedida);
+  updateUnidadMedida(id: number, data: Partial<MeasurementUnit>): Observable<MeasurementUnit> {
+    // TODO: return this.http.put<MeasurementUnit>(`${this.apiUrl}/unidades-medida/${id}`, data);
+    return of(data as MeasurementUnit);
   }
 
   deleteUnidadMedida(id: number): Observable<void> {
@@ -47,8 +47,8 @@ export class SettingsService {
   }
 
   // ── Unidades de venta ───────────────────────────────────────
-  getUnidadesVenta(): Observable<UnidadVenta[]> {
-    // TODO: return this.http.get<UnidadVenta[]>(`${this.apiUrl}/unidades-venta`);
+  getUnidadesVenta(): Observable<SaleUnit[]> {
+    // TODO: return this.http.get<SaleUnit[]>(`${this.apiUrl}/unidades-venta`);
     return of([
       { idUnidadVenta: 1, nombre: 'Pieza', abreviatura: 'pza', tipoValor: 'Unidad', estado: true },
       { idUnidadVenta: 2, nombre: 'Caja', abreviatura: 'cja', tipoValor: 'Paquete', estado: true },
@@ -62,14 +62,14 @@ export class SettingsService {
     ]);
   }
 
-  createUnidadVenta(data: Partial<UnidadVenta>): Observable<UnidadVenta> {
-    // TODO: return this.http.post<UnidadVenta>(`${this.apiUrl}/unidades-venta`, data);
-    return of({ idUnidadVenta: Date.now(), estado: true, ...data } as UnidadVenta);
+  createUnidadVenta(data: Partial<SaleUnit>): Observable<SaleUnit> {
+    // TODO: return this.http.post<SaleUnit>(`${this.apiUrl}/unidades-venta`, data);
+    return of({ idUnidadVenta: Date.now(), estado: true, ...data } as SaleUnit);
   }
 
-  updateUnidadVenta(id: number, data: Partial<UnidadVenta>): Observable<UnidadVenta> {
-    // TODO: return this.http.put<UnidadVenta>(`${this.apiUrl}/unidades-venta/${id}`, data);
-    return of(data as UnidadVenta);
+  updateUnidadVenta(id: number, data: Partial<SaleUnit>): Observable<SaleUnit> {
+    // TODO: return this.http.put<SaleUnit>(`${this.apiUrl}/unidades-venta/${id}`, data);
+    return of(data as SaleUnit);
   }
 
   deleteUnidadVenta(id: number): Observable<void> {
@@ -78,8 +78,8 @@ export class SettingsService {
   }
 
   // ── Unidades de compra ──────────────────────────────────────
-  getUnidadesCompra(): Observable<UnidadCompra[]> {
-    // TODO: return this.http.get<UnidadCompra[]>(`${this.apiUrl}/unidades-compra`);
+  getUnidadesCompra(): Observable<PurchaseUnit[]> {
+    // TODO: return this.http.get<PurchaseUnit[]>(`${this.apiUrl}/unidades-compra`);
     return of([
       { idUnidadCompra: 1, nombre: 'Caja', abreviatura: 'cja', tipoStock: 'Paquete', estado: true },
       { idUnidadCompra: 2, nombre: 'Costal', abreviatura: 'cos', tipoStock: 'Peso', estado: true },
@@ -87,14 +87,14 @@ export class SettingsService {
     ]);
   }
 
-  createUnidadCompra(data: Partial<UnidadCompra>): Observable<UnidadCompra> {
-    // TODO: return this.http.post<UnidadCompra>(`${this.apiUrl}/unidades-compra`, data);
-    return of({ idUnidadCompra: Date.now(), estado: true, ...data } as UnidadCompra);
+  createUnidadCompra(data: Partial<PurchaseUnit>): Observable<PurchaseUnit> {
+    // TODO: return this.http.post<PurchaseUnit>(`${this.apiUrl}/unidades-compra`, data);
+    return of({ idUnidadCompra: Date.now(), estado: true, ...data } as PurchaseUnit);
   }
 
-  updateUnidadCompra(id: number, data: Partial<UnidadCompra>): Observable<UnidadCompra> {
-    // TODO: return this.http.put<UnidadCompra>(`${this.apiUrl}/unidades-compra/${id}`, data);
-    return of(data as UnidadCompra);
+  updateUnidadCompra(id: number, data: Partial<PurchaseUnit>): Observable<PurchaseUnit> {
+    // TODO: return this.http.put<PurchaseUnit>(`${this.apiUrl}/unidades-compra/${id}`, data);
+    return of(data as PurchaseUnit);
   }
 
   deleteUnidadCompra(id: number): Observable<void> {
@@ -103,8 +103,8 @@ export class SettingsService {
   }
 
   // ── Categorías ──────────────────────────────────────────────
-  getCategorias(): Observable<Categoria[]> {
-    // TODO: return this.http.get<Categoria[]>(`${this.apiUrl}/categorias`);
+  getCategorias(): Observable<Category[]> {
+    // TODO: return this.http.get<Category[]>(`${this.apiUrl}/categorias`);
     return of([
       { idCategoria: 1, nombre: 'Abarrotes', descripcion: 'Productos de despensa en general' },
       { idCategoria: 2, nombre: 'Bebidas', descripcion: 'Refrescos, aguas y jugos' },
@@ -112,14 +112,14 @@ export class SettingsService {
     ]);
   }
 
-  createCategoria(data: Partial<Categoria>): Observable<Categoria> {
-    // TODO: return this.http.post<Categoria>(`${this.apiUrl}/categorias`, data);
-    return of({ idCategoria: Date.now(), ...data } as Categoria);
+  createCategoria(data: Partial<Category>): Observable<Category> {
+    // TODO: return this.http.post<Category>(`${this.apiUrl}/categorias`, data);
+    return of({ idCategoria: Date.now(), ...data } as Category);
   }
 
-  updateCategoria(id: number, data: Partial<Categoria>): Observable<Categoria> {
-    // TODO: return this.http.put<Categoria>(`${this.apiUrl}/categorias/${id}`, data);
-    return of(data as Categoria);
+  updateCategoria(id: number, data: Partial<Category>): Observable<Category> {
+    // TODO: return this.http.put<Category>(`${this.apiUrl}/categorias/${id}`, data);
+    return of(data as Category);
   }
 
   deleteCategoria(id: number): Observable<void> {
@@ -128,13 +128,13 @@ export class SettingsService {
   }
 
   // ── Impuestos ───────────────────────────────────────────────
-  getImpuesto(): Observable<Impuesto> {
-    // TODO: return this.http.get<Impuesto>(`${this.apiUrl}/impuestos`);
+  getImpuesto(): Observable<Tax> {
+    // TODO: return this.http.get<Tax>(`${this.apiUrl}/impuestos`);
     return of({ porcentaje: 16 });
   }
 
-  updateImpuesto(data: Impuesto): Observable<Impuesto> {
-    // TODO: return this.http.put<Impuesto>(`${this.apiUrl}/impuestos`, data);
+  updateImpuesto(data: Tax): Observable<Tax> {
+    // TODO: return this.http.put<Tax>(`${this.apiUrl}/impuestos`, data);
     return of(data);
   }
 }
